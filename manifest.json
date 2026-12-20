@@ -1,0 +1,21 @@
+{
+  "name": "TrainRepeat",
+  "short_name": "TrainRepeat",
+  "start_url": "/trainrepeat/",
+  "scope": "/trainrepeat/",
+  "display": "standalone",
+  "background_color": "#0B0809",
+  "theme_color": "#0B0809",
+  "icons": [
+    {
+      "src": "/trainrepeat/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/trainrepeat/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

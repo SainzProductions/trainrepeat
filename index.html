@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-build="ecd0d4e0b55f">
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -14,7 +14,70 @@
     <link rel="apple-touch-icon" href="/trainrepeat/icon-180.png" />
     <link rel="manifest" href="/trainrepeat/manifest.json" />
     <style>html, body { background: #0B0809; }</style>
-    <style>@media (display-mode: standalone) and (min-height: 740px) { body > #root { box-sizing: border-box; padding-bottom: 20px; } }</style>
+    <style>
+      @supports (-webkit-touch-callout: none) {
+        @media (display-mode: standalone) {
+          html, body { height: min(100lvh, calc(100svh + var(--clock, 0px))) !important; }
+          body { transform: translateZ(0); }
+          body > #root { box-sizing: border-box; padding-top: var(--clock, 0px); }
+        }
+        @media (display-mode: standalone) and (min-height: 740px) { body > #root { padding-bottom: 20px; } }
+      }
+    </style>
+    <script>(function () {
+  if (!navigator.standalone) return;
+  var last = '0px';
+  function measure() {
+    if (!document.body) return;
+    var probe = document.createElement('i');
+    probe.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)';
+    document.body.appendChild(probe);
+    var now = getComputedStyle(probe).paddingTop;
+    probe.remove();
+    if (now !== last) document.documentElement.style.setProperty('--clock', (last = now));
+  }
+  function watch() {
+    var tries = 0;
+    var timer = setInterval(function () { measure(); if (++tries > 50) clearInterval(timer); }, 100);
+  }
+  watch();
+  document.addEventListener('visibilitychange', watch);
+  window.addEventListener('resize', watch);
+})();
+</script>
+    <script>(function () {
+  var mine = document.documentElement.getAttribute('data-build');
+  var openedAt = Date.now();
+  var checking = false;
+  function safe() {
+    if (Date.now() - openedAt < 8000) return true;
+    var el = document.activeElement;
+    if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return false;
+    if (document.querySelector('[aria-modal="true"]')) return false;
+    return /^\/trainrepeat\/?(plan|progress|profile|demo\/[^/]+|exercise\/[^/]+)?\/?$/.test(location.pathname);
+  }
+
+  function check() {
+    if (checking || document.visibilityState !== 'visible') return;
+    checking = true;
+    fetch(location.href, { cache: 'reload' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var m = html.match(/data-build="([0-9a-f]+)"/);
+        if (!m || m[1] === mine || !safe()) return;
+        if (sessionStorage.getItem('trainrepeat-build') === m[1]) return;
+        sessionStorage.setItem('trainrepeat-build', m[1]);
+        location.reload();
+      })
+      .catch(function () {})
+      .then(function () { checking = false; });
+  }
+
+  check();
+  document.addEventListener('visibilitychange', check);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+})();
+</script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -41,6 +104,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/trainrepeat/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/trainrepeat/_expo/static/js/web/__common-613a0b7a69e9463759cfcbaf442a68b1.js" defer></script><script src="/trainrepeat/_expo/static/js/web/entry-d479bd2d2b06556f99effd27fe3d41c7.js" defer></script>
+  <script src="/trainrepeat/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/trainrepeat/_expo/static/js/web/__common-613a0b7a69e9463759cfcbaf442a68b1.js" defer></script><script src="/trainrepeat/_expo/static/js/web/entry-d3a77bb640a6e1131fa08fb18d35f59f.js" defer></script>
 </body>
 </html>
